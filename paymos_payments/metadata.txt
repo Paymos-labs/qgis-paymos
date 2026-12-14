@@ -1,0 +1,19 @@
+[general]
+name=Paymos Crypto Payments
+qgisMinimumVersion=3.22
+qgisMaximumVersion=3.99
+description=Create Paymos crypto payment invoices and verify webhooks for commercial GIS datasets and map exports
+version=1.0.0
+author=Alex Volkov (Paymos Labs)
+email=alex@paymos.io
+about=Paymos Crypto Payments integrates the Paymos Merchant API v1 into QGIS 3 for geospatial publishers, surveyors, and cartographers billing clients in 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet deposit networks (11 withdrawal networks; NEAR and SUI are deposit-only) with pricing in 45 ISO 4217 fiat currencies. Supports canonical HMAC-SHA256 request signing on https://api.paymos.io, hosted checkout links (https://checkout.paymos.io/invoice/{id}), and offline X-Webhook-Signature verification with zero third-party dependencies.
+tracker=https://github.com/Paymos-labs/qgis-paymos/issues
+repository=https://github.com/Paymos-labs/qgis-paymos
+homepage=https://paymos.io/docs/overview
+category=Web
+icon=icon.png
+tags=payments,crypto,invoice,ecommerce,webhook,gis,export,paymos
+hasProcessingProvider=no
+experimental=False
+deprecated=False
+changelog=1.0.0 - Initial release with invoice creation, status lookup, balance checks, hosted checkout links, and offline X-Webhook-Signature verification.

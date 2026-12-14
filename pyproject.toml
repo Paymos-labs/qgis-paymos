@@ -1,0 +1,30 @@
+[project]
+name = "qgis-paymos"
+version = "1.0.0"
+description = "Official zero-dependency PyQGIS 3 plugin for Paymos Merchant API v1 crypto invoicing and offline webhook verification."
+readme = "README.md"
+license = { text = "GPL-2.0-or-later" }
+requires-python = ">=3.9"
+authors = [{ name = "Alex Volkov (Paymos Labs)", email = "alex@paymos.io" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://paymos.io/docs/overview"
+Repository = "https://github.com/Paymos-labs/qgis-paymos"
+Issues = "https://github.com/Paymos-labs/qgis-paymos/issues"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.pyupgrade]
+keep-runtime-typing = true
