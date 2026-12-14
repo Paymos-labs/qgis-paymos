@@ -16,9 +16,10 @@ except ImportError:  # PyQt6 exports QAction from QtGui
 
 def _exec_dialog(dialog: Any) -> Any:
     """Execute a Qt dialog cleanly on both PyQt5 and PyQt6."""
-    if hasattr(dialog, "exec"):
-        return dialog.exec()
-    return dialog.exec_()
+    runner = getattr(dialog, "exec", None) or getattr(dialog, "exec_", None)
+    if runner is None:
+        raise AttributeError("Dialog object has neither exec() nor exec_()")
+    return runner()
 
 
 class PaymosPaymentsPlugin:

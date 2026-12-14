@@ -15,7 +15,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 
 PLUGIN_NAME = "paymos-qgis"
-PLUGIN_VERSION = "1.0.0"
+PLUGIN_VERSION = "1.0.1"
 
 # Single canonical API host shared by Production (pk_live_*/rk_live_*) and
 # Sandbox (pk_test_*/rk_test_*).

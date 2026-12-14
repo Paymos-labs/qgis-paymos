@@ -71,7 +71,7 @@ def test_deterministic_qgis_zip_build_and_hygiene(tmp_path: Path) -> None:
         assert not name.endswith(".pyc")
         assert "/tests/" not in name
 
-    written = build_qgis_zip(tmp_path / "paymos_payments-1.0.0.zip", root_dir=ROOT_DIR)
+    written = build_qgis_zip(tmp_path / "paymos_payments-1.0.1.zip", root_dir=ROOT_DIR)
     assert written.read_bytes() == first
 
 

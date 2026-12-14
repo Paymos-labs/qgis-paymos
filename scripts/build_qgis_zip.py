@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Deterministic ZIP builder and strict plugins.qgis.org validator for Paymos Crypto Payments.
 
-Builds ``dist/paymos_payments-1.0.0.zip`` with a single top-level directory
+Builds ``dist/paymos_payments-1.0.1.zip`` with a single top-level directory
 ``paymos_payments/`` containing only clean runtime plugin files (zero
 ``__pycache__``, ``.pyc``, ``.pyo``, tests, or VCS artifacts).
 """
@@ -22,7 +22,7 @@ from typing import Optional
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 PLUGIN_DIR_NAME = "paymos_payments"
-PLUGIN_VERSION = "1.0.0"
+PLUGIN_VERSION = "1.0.1"
 DEFAULT_ZIP_NAME = f"{PLUGIN_DIR_NAME}-{PLUGIN_VERSION}.zip"
 DIST_DIR = ROOT_DIR / "dist"
 FIXED_ZIP_TIME = (2026, 1, 1, 0, 0, 0)

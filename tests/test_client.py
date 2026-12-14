@@ -279,7 +279,7 @@ def test_canonical_routes_wire_headers_and_signing() -> None:
     assert captured[-1]["headers"]["accept-encoding"] == "identity"
     assert captured[-1]["headers"]["x-request-timestamp"] == "1700000000"
     assert captured[-1]["headers"]["authorization"].startswith("HMAC-SHA256 pk_test_key:")
-    assert captured[-1]["headers"]["user-agent"] == "paymos-qgis/1.0.0"
+    assert captured[-1]["headers"]["user-agent"] == "paymos-qgis/1.0.1"
 
     # 2. POST /v1/invoices
     inv = client.create_invoice(

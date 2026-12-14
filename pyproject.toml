@@ -1,6 +1,6 @@
 [project]
 name = "qgis-paymos"
-version = "1.0.0"
+version = "1.0.1"
 description = "Official zero-dependency PyQGIS 3 plugin for Paymos Merchant API v1 crypto invoicing and offline webhook verification."
 readme = "README.md"
 license = { text = "GPL-2.0-or-later" }

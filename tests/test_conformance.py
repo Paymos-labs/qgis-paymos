@@ -324,7 +324,7 @@ TON_WEBHOOK_VECTORS = [
 def test_canonical_paymos_inventory() -> None:
     assert API_BASE_URL == "https://api.paymos.io"
     assert CHECKOUT_BASE_URL == "https://checkout.paymos.io/invoice/"
-    assert USER_AGENT == "paymos-qgis/1.0.0"
+    assert USER_AGENT == "paymos-qgis/1.0.1"
     assert MAX_RESPONSE_BYTES == 4 * 1024 * 1024
 
     # 4 stablecoins (2 dp) + 1 gold-backed asset XAUT (6 dp; never classified as a stablecoin).

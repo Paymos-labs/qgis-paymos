@@ -17,6 +17,7 @@ Provides three tabs:
 from __future__ import annotations
 
 import json
+import logging
 import re
 import time
 from collections.abc import Callable
@@ -55,20 +56,18 @@ from .core.constants import (
 from .core.errors import PaymosError, redact_secrets
 from .core.webhook import parse_webhook_event, verify_webhook_signature_detailed
 
+_LOGGER = logging.getLogger(__name__)
 _ECHO_MODE_ENUM = getattr(QLineEdit, "EchoMode", None)
 _ECHO_PASSWORD = (
     _ECHO_MODE_ENUM.Password
     if _ECHO_MODE_ENUM is not None and hasattr(_ECHO_MODE_ENUM, "Password")
-    else QLineEdit.Password
+    else getattr(QLineEdit, "Password", 2)
 )
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 
 # Process-local session fallback when QGIS AuthManager is unavailable/uninitialized.
 # Secrets are NEVER written in plaintext to QgsSettings or QGIS project files.
-_SESSION_SECRETS: dict[str, str] = {
-    "api_secret": "",
-    "webhook_secret": "",
-}
+_SESSION_SECRETS: dict[str, str] = {}
 
 
 def _slugify(text: str) -> str:
@@ -209,7 +208,7 @@ class PaymosCredentialStore:
                             if cfg_map.get("webhook_secret"):
                                 data["webhook_secret"] = str(cfg_map["webhook_secret"])
                 except Exception:
-                    pass
+                    _LOGGER.debug("Paymos: unable to load QGIS authentication configuration")
 
         return data
 
@@ -256,7 +255,7 @@ class PaymosCredentialStore:
                     try:
                         auth_mgr.removeAuthenticationConfig(existing_authcfg)
                     except Exception:
-                        pass
+                        _LOGGER.debug("Paymos: unable to remove QGIS authentication configuration")
                 if settings is not None:
                     if hasattr(settings, "remove"):
                         settings.remove(authcfg_key)
