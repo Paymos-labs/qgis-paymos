@@ -44,8 +44,8 @@ jobs:
           python -B scripts/build_qgis_zip.py --check
           python -B -c "
           import pathlib, zipfile
-          from scripts.build_qgis_zip import validate_qgis_zip_bytes
-          z = pathlib.Path('dist/paymos_payments-1.0.0.zip')
+          from scripts.build_qgis_zip import DEFAULT_ZIP_NAME, validate_qgis_zip_bytes
+          z = pathlib.Path('dist') / DEFAULT_ZIP_NAME
           assert z.is_file(), 'ZIP missing'
           members = validate_qgis_zip_bytes(z.read_bytes())
           print(f'Validated {z} ({len(members)} members):')
